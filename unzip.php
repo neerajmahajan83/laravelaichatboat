@@ -1,7 +1,18 @@
 <?php
+if (!class_exists('ZipArchive')) {
+    echo "PHP Zip extension is not installed or enabled.\n";
+    echo "Install the extension and enable it in your PHP configuration.\n";
+    exit(1);
+}
+
 $zip = new ZipArchive;
-$zipFile = 'boot.zip'; // Path to your ZIP file
+$zipFile = './bootstrap.zip'; // Path to your ZIP file
 $extractTo = './my-assignment/'; // Destination folder
+
+if (!file_exists($zipFile)) {
+    echo "ZIP file not found: $zipFile\n";
+    exit(1);
+}
 
 // Create the destination directory if it doesn't exist
 if (!is_dir($extractTo)) {
